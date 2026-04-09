@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>STUBLENDZ</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0d0d0d;
+  color: white;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 15px;
+  background: black;
+  font-size: 26px;
+  letter-spacing: 3px;
+  border-bottom: 2px solid red;
+}
+
+/* NAV */
+nav {
+  text-align: center;
+  padding: 10px;
+  background: #111;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: red;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70') no-repeat center/cover;
+}
+
+.hero h1 {
+  font-size: 45px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* BOOKING */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+  margin: auto;
+  gap: 12px;
+}
+
+.booking-form input,
+.booking-form select {
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+}
+
+.booking-form button {
+  padding: 14px;
+  background: red;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  background: darkred;
+}
+
+#successMessage {
+  margin-top: 15px;
+  color: lime;
+  font-weight: bold;
+  display: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>STUBLENDZ</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#booking">Book</a>
+</nav>
+
+<section class="hero">
+  <h1>Clean Cuts. Sharp Confidence.</h1>
+</section>
+
+<section id="booking" class="section">
+  <h2>Book Appointment</h2>
+
+  <!-- Formspree Booking Form -->
+  <form action="https://formspree.io/f/mqegoodo" method="POST" class="booking-form" id="form">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <select name="service" required>
+      <option value="">Select Service</option>
+      <option>Haircut - $25</option>
+      <option>Beard Trim - $15</option>
+      <option>Full Service - $35</option>
+    </select>
+    <input type="date" name="date" id="date" required>
+    <select name="time" id="time" required>
+      <option value="">Select Time</option>
+    </select>
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+  <p id="successMessage">✅ Appointment sent! Check your email.</p>
+</section>
+
+<footer>
+  <p>© 2026 STUBLENDZ</p>
+</footer>
+
+<script>
+// TIME SLOTS
+const timeSelect = document.getElementById("time");
+const dateInput = document.getElementById("date");
+
+const times = [
+  "9:00 AM","10:00 AM","11:00 AM",
+  "12:00 PM","1:00 PM","2:00 PM",
+  "3:00 PM","4:00 PM","5:00 PM"
+];
+
+dateInput.addEventListener("change", () => {
+  timeSelect.innerHTML = '<option value="">Select Time</option>';
+  times.forEach(time => {
+    let option = document.createElement("option");
+    option.value = time;
+    option.textContent = time;
+    timeSelect.appendChild(option);
+  });
+});
+
+// SHOW SUCCESS MESSAGE
+const form = document.getElementById("form");
+form.addEventListener("submit", function() {
+  document.getElementById("successMessage").style.display = "block";
+});
+</script>
+
+</body>
+</html>
